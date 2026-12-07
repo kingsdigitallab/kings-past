@@ -40,6 +40,10 @@ jobs:
           echo SUPABASE_URL=${{ secrets.SUPABASE_URL }} >> .env
           echo SUPABASE_KEY=${{ secrets.SUPABASE_KEY }} >> .env
 
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
       - name: Install dependencies and build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
